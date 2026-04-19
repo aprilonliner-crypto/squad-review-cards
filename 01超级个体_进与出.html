@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>寻找超级个体 · AI 探索者小队 W1</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper: #f4f1e9;
+  --ink: #141414;
+  --red: #D40000;
+  --blue: #003082;
+  --yellow: #F5C518;
+  --rule: 3px;
+}
+
+body {
+  background: #e8e5dd;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: var(--ink);
+  padding: 40px 20px;
+}
+
+.card {
+  width: 720px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+  margin: 0 auto;
+  position: relative;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  font-size: 10px;
+  letter-spacing: .3em;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+}
+.topbar .left { display: flex; align-items: center; gap: 10px; }
+.topbar .swatch {
+  display: inline-block;
+  width: 10px; height: 10px;
+  background: var(--red);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 18px 1fr 120px;
+  border-bottom: var(--rule) solid var(--ink);
+  min-height: 170px;
+}
+.hero-bar {
+  background: var(--red);
+  border-right: var(--rule) solid var(--ink);
+}
+.hero-main {
+  padding: 26px 28px 24px;
+}
+.hero-label {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #555;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.hero-en {
+  font-size: 11px;
+  letter-spacing: .38em;
+  color: var(--ink);
+  font-weight: 600;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  display: inline-block;
+  padding-right: 24px;
+}
+.hero-side {
+  border-left: var(--rule) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.hero-side .slot {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 9px;
+  letter-spacing: .2em;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
+}
+.hero-side .slot + .slot { border-top: var(--rule) solid var(--ink); }
+.hero-side .slot-yellow { background: var(--yellow); }
+.hero-side .slot-blue { background: var(--blue); color: #fff; }
+
+.phases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: var(--rule) solid var(--ink);
+}
+.phase {
+  padding: 24px 26px 26px;
+  position: relative;
+}
+.phase + .phase { border-left: var(--rule) solid var(--ink); }
+.phase-head {
+  margin-bottom: 10px;
+}
+.phase-no {
+  font-size: 11px;
+  letter-spacing: .24em;
+  font-weight: 700;
+  color: #777;
+}
+.phase h2 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.phase h2 .dot {
+  display: inline-block;
+  width: 12px; height: 12px;
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -3px;
+}
+.phase-in .dot { background: var(--red); }
+.phase-out .dot { background: var(--blue); }
+.phase p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #1f1f1f;
+}
+.phase p strong { font-weight: 800; color: var(--ink); }
+.phase p + p { margin-top: 10px; }
+
+.questions-wrap {
+  padding: 26px 26px 28px;
+  border-bottom: var(--rule) solid var(--ink);
+}
+.questions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 14px;
+}
+.questions-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.questions-en {
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: #777;
+  font-weight: 700;
+}
+.questions-lede {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  padding-left: 14px;
+  border-left: 4px solid var(--ink);
+}
+.questions-lede strong {
+  font-weight: 900;
+}
+.questions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: var(--rule) solid var(--ink);
+}
+.q {
+  padding: 22px 16px 20px;
+  position: relative;
+  background: var(--paper);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.q + .q { border-left: var(--rule) solid var(--ink); }
+.q-corner {
+  position: absolute;
+  top: 0; right: 0;
+  width: 32px; height: 32px;
+  border-left: var(--rule) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+}
+.q1 .q-corner { background: var(--red); }
+.q2 .q-corner { background: var(--blue); }
+.q3 .q-corner { background: var(--yellow); }
+.q-num {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #777;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.q h4 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.q-en {
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #777;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.q-line {
+  width: 28px;
+  height: 3px;
+  background: var(--ink);
+  margin-bottom: 12px;
+}
+.q p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #1f1f1f;
+}
+.q p strong {
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: var(--rule) solid var(--ink);
+}
+.case {
+  padding: 22px 26px 24px;
+  position: relative;
+  min-height: 140px;
+}
+.case + .case {
+  border-left: var(--rule) solid var(--ink);
+}
+.case-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: .24em;
+  font-weight: 800;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+.case-in .case-tag {
+  background: var(--blue);
+  color: #fff;
+}
+.case-out .case-tag {
+  background: var(--ink);
+  color: var(--paper);
+}
+.case h3 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.case-in h3 { color: var(--blue); }
+.case-out h3 { color: var(--ink); }
+.case p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #1f1f1f;
+}
+.case-seal {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  font-weight: 800;
+  padding: 3px 8px;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+}
+.case-shake {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  font-size: 12px;
+  letter-spacing: .2em;
+  font-weight: 800;
+  color: var(--red);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 2px;
+}
+
+.punch {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 26px 38px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: .02em;
+  text-align: center;
+  border-bottom: var(--rule) solid var(--ink);
+}
+.punch strong {
+  font-weight: 900;
+  color: var(--yellow);
+  border-bottom: 2px solid var(--yellow);
+  padding-bottom: 2px;
+}
+
+.foot {
+  padding: 14px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #555;
+  letter-spacing: .05em;
+}
+.foot-left { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 22px; height: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.foot-right {
+  font-family: 'Courier New', monospace;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="topbar">
+    <div class="left"><span class="swatch"></span><span>AI SCOUT · OBSERVATION</span></div>
+    <div>W1 / 08</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-bar"></div>
+    <div class="hero-main">
+      <div class="hero-label">AI 探索者小队 · 第一周观测</div>
+      <h1>寻找超级个体</h1>
+      <div class="hero-en">SEARCHING · SUPER INDIVIDUALS</div>
+    </div>
+    <div class="hero-side">
+      <div class="slot slot-yellow">STATUS<br>持续进行</div>
+      <div class="slot">CYCLE<br>W16</div>
+      <div class="slot slot-blue">2026<br>04.19</div>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase phase-in">
+      <div class="phase-head">
+        <span class="phase-no">PHASE 01</span>
+      </div>
+      <h2><span class="dot"></span>持续进</h2>
+      <p>通道一直开。<strong>不是谁都能进——三道题先答。</strong></p>
+      <p>之后随机抽人做 1v1 对谈，按 L1 / L2 / L3 分级入队。</p>
+    </div>
+    <div class="phase phase-out">
+      <div class="phase-head">
+        <span class="phase-no">PHASE 02</span>
+      </div>
+      <h2><span class="dot"></span>持续出</h2>
+      <p>不在场的，<strong>出</strong>。跟不上的，出。自己先散了的，出。</p>
+      <p>还在一起走的，就是队伍。</p>
+    </div>
+  </div>
+
+  <div class="questions-wrap">
+    <div class="questions-head">
+      <div class="questions-title">三道题，照见三件事</div>
+      <div class="questions-en">THREE QUESTIONS</div>
+    </div>
+    <div class="questions-lede">
+      <strong>我们找的是能把 AI 用成杠杆的那种人</strong>——
+      看得见真问题，下得了经营判断，撬得动 AI。
+    </div>
+    <div class="questions">
+      <div class="q q1">
+        <div class="q-corner"></div>
+        <div class="q-num">Q · 01</div>
+        <h4>真问题</h4>
+        <div class="q-en">TRUE PROBLEM</div>
+        <div class="q-line"></div>
+        <p>你有没有能力穿过噪音，抓到那个<strong>真正值得解的问题</strong>——不是被别人的问法牵着走。</p>
+      </div>
+      <div class="q q2">
+        <div class="q-corner"></div>
+        <div class="q-num">Q · 02</div>
+        <h4>经营判断</h4>
+        <div class="q-en">BUSINESS JUDGMENT</div>
+        <div class="q-line"></div>
+        <p>面对复杂局面，你能不能<strong>做取舍、下刀、担后果</strong>——不是纸上推演，是真的在经营。</p>
+      </div>
+      <div class="q q3">
+        <div class="q-corner"></div>
+        <div class="q-num">Q · 03</div>
+        <h4>AI 杠杆</h4>
+        <div class="q-en">AI LEVERAGE</div>
+        <div class="q-line"></div>
+        <p>你把 AI 当工具、当协作者、还是当放大器——能不能让一件事翻出十倍，<strong>甚至改掉游戏规则</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cases">
+    <div class="case case-in">
+      <div class="case-seal">IN</div>
+      <div class="case-tag">超级个体</div>
+      <h3>真问题</h3>
+      <p>穿过一层层说法<br>抓到那件真正值得解的事</p>
+    </div>
+    <div class="case case-out">
+      <div class="case-tag">多数人</div>
+      <h3>噪音</h3>
+      <p>假装理解，飘在问题外<br>空有结构，软绵绵不担</p>
+      <div class="case-shake">失焦</div>
+    </div>
+  </div>
+
+  <div class="punch">
+    要留下「同行的人」，得先让足够多的人<strong>走完这几道</strong>，<br>
+    也得敢把不对的扔出去。
+  </div>
+
+  <div class="foot">
+    <div class="foot-left">
+      <div class="avatar">蓝</div>
+      <span>蓝染 和 C.C.</span>
+    </div>
+    <div class="foot-right">AI-SCOUT / W1 / 2026.04.19</div>
+  </div>
+
+</div>
+
+</body>
+</html>

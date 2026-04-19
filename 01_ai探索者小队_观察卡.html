@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>W1 观察卡 · 蒙德里安</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #E8E6DC;
+    padding: 56px 40px;
+    color: #0E0E0E;
+  }
+  .card {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #F4F2E8;
+    border: 5px solid #0E0E0E;
+  }
+  .row { display: flex; }
+  .bb { border-bottom: 5px solid #0E0E0E; }
+  .br { border-right: 5px solid #0E0E0E; }
+
+  /* HERO */
+  .hero { padding: 56px 44px 44px; flex: 1; position: relative; }
+  .eyebrow { font-size: 11px; letter-spacing: 5px; font-weight: 700; color: #0E0E0E; margin-bottom: 34px; }
+  .eyebrow .sq { display: inline-block; width: 10px; height: 10px; background: #C8102E; margin-right: 12px; vertical-align: 1px; }
+  h1 { font-size: 58px; font-weight: 900; letter-spacing: -2px; line-height: 1.04; }
+  h1 .accent { color: #C8102E; }
+  .hero-sub { font-size: 11px; letter-spacing: 6px; color: #8a8a86; margin-top: 32px; }
+
+  .hero-side {
+    width: 220px; display: flex; flex-direction: column;
+  }
+  .hero-side .blue {
+    flex: 1; background: #0B2E6F; color: #F4F2E8;
+    padding: 36px 28px; display: flex; flex-direction: column; justify-content: space-between;
+    border-bottom: 5px solid #0E0E0E;
+  }
+  .hero-side .blue .date { font-size: 48px; font-weight: 900; letter-spacing: -1px; }
+  .hero-side .blue .meta { font-size: 10px; letter-spacing: 4px; line-height: 2; opacity: 0.85; }
+  .hero-side .yellow {
+    background: #F2C200; padding: 20px 28px;
+    font-size: 10px; letter-spacing: 4px; font-weight: 700;
+  }
+
+  /* SUBHEAD */
+  .sub { padding: 40px 44px; flex: 1; }
+  .sub h2 { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 14px; }
+  .sub h2 .u { border-bottom: 4px solid #C8102E; padding-bottom: 2px; }
+  .sub .lead { font-size: 15px; color: #3a3a37; line-height: 1.7; margin-bottom: 22px; max-width: 620px; }
+  .stats { font-size: 12px; letter-spacing: 2px; color: #6a6a66; padding-top: 16px; border-top: 2px solid #0E0E0E; display: inline-block; }
+
+  .countdown { width: 220px; background: #F4F2E8; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .countdown .n { font-size: 120px; font-weight: 900; line-height: 0.9; color: #C8102E; letter-spacing: -4px; }
+  .countdown .lbl { font-size: 10px; letter-spacing: 5px; margin-top: 14px; font-weight: 700; color: #0E0E0E; }
+
+  /* SECTION HEADER */
+  .sect {
+    padding: 18px 56px; font-size: 11px; letter-spacing: 5px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #F4F2E8;
+  }
+  .sect .right { color: #8a8a86; }
+
+  /* GRADES */
+  .grades-r1 { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 5px solid #0E0E0E; }
+  .grades-r2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .grade { padding: 34px 26px 26px; border-right: 5px solid #0E0E0E; min-height: 300px; display: flex; flex-direction: column; background: #F4F2E8; }
+  .grades-r1 .grade:last-child, .grades-r2 .grade:last-child { border-right: none; }
+  .grade.hl-blue { background: #0B2E6F; color: #F4F2E8; }
+  .grade.hl-yellow { background: #F2C200; }
+  .grade .letter { font-size: 92px; font-weight: 900; line-height: 0.85; letter-spacing: -3px; margin-bottom: 10px; }
+  .grade .name { font-size: 16px; font-weight: 900; letter-spacing: 2px; }
+  .grade .num { font-size: 10px; letter-spacing: 3px; color: #8a8a86; margin-top: 4px; margin-bottom: 22px; }
+  .grade.hl-blue .num { color: #aab4c8; }
+  .grade p { font-size: 12.5px; line-height: 1.75; flex: 1; opacity: 0.88; }
+  .grade .note { margin-top: 16px; padding-top: 12px; border-top: 1.5px solid currentColor; font-size: 10.5px; letter-spacing: 2px; font-weight: 700; opacity: 0.7; }
+
+  .g-a .letter { color: #0B2E6F; }
+  .g-bp .letter { color: #0E0E0E; }
+  .g-bm .letter { color: #8a8a86; }
+  .g-cp .letter { color: #0E0E0E; }
+  .g-cm .letter { color: #C8102E; }
+
+  /* SILENCE */
+  .silence { display: flex; align-items: stretch; background: #F4F2E8; }
+  .silence .num {
+    width: 340px; background: #C8102E; color: #F4F2E8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 220px; font-weight: 900; line-height: 0.8; letter-spacing: -8px;
+    border-right: 5px solid #0E0E0E;
+  }
+  .silence .text { flex: 1; padding: 48px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .silence .text h3 { font-size: 36px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .silence .text p { font-size: 14px; color: #3a3a37; line-height: 1.7; max-width: 560px; }
+
+  /* QUOTE */
+  .quote { background: #0E0E0E; color: #F4F2E8; padding: 54px 56px; }
+  .quote .q { font-size: 30px; font-weight: 700; line-height: 1.4; letter-spacing: -0.3px; }
+  .quote .q .mark { color: #C8102E; font-family: Georgia, serif; font-size: 40px; margin-right: 8px; }
+  .quote .q .hl { background: #F2C200; color: #0E0E0E; padding: 2px 8px; }
+
+  /* FOOTER */
+  .footer { display: flex; align-items: stretch; background: #F4F2E8; }
+  .footer .tag { background: #F2C200; padding: 20px 28px; font-size: 10px; letter-spacing: 4px; font-weight: 700; display: flex; align-items: center; border-right: 5px solid #0E0E0E; }
+  .footer .sig { flex: 1; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 2px; color: #3a3a37; }
+  .footer .sig strong { color: #0E0E0E; letter-spacing: 1px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="row bb">
+    <div class="hero br">
+      <div class="eyebrow"><span class="sq"></span>WEEK 01 · REVIEW</div>
+      <h1>战场选对了<span class="accent">，</span><br>AI 才值得用</h1>
+      <div class="hero-sub">AI EXPLORERS  ·  FIRST-WEEK OBSERVATION</div>
+    </div>
+    <div class="hero-side">
+      <div class="blue">
+        <div class="date">04/19</div>
+        <div>
+          <div class="meta">观测 / 2026</div>
+          <div class="meta">W16 · SUN</div>
+        </div>
+      </div>
+      <div class="yellow">FILE · W1–08</div>
+    </div>
+  </div>
+
+  <div class="row bb">
+    <div class="sub br">
+      <h2>AI 是放大器，<span class="u">不是指南针</span></h2>
+      <p class="lead">方向错了，它只会把你推得更远。先认路，再踩油门。</p>
+      <div class="stats">19 人参赛 · 5 人有输出 · 1 人穿透结果 · 13 人沉默至今 · 目标移出 5 人</div>
+    </div>
+    <div class="countdown">
+      <div class="n">6</div>
+      <div class="lbl">DAYS TO 04/25</div>
+    </div>
+  </div>
+
+  <div class="sect bb">
+    <span>INDIVIDUAL  ·  本周 5 位有输出者</span>
+    <span class="right">GRADE  A  →  C⁻</span>
+  </div>
+
+  <div class="grades-r1">
+    <div class="grade g-a">
+      <div class="letter">A</div>
+      <div class="name">哲也</div>
+      <div class="num">No. 01</div>
+      <p>第一个跨过"穿透"这条线——机器喵是群里的公共基建、可复用，解决的是真问题、真场景，不是演示。</p>
+      <div class="note">领跑 · 公共基建</div>
+    </div>
+    <div class="grade g-bp hl-yellow">
+      <div class="letter">B⁺</div>
+      <div class="name">玉子</div>
+      <div class="num">No. 02</div>
+      <p>客诉看板 SKILL 踩坑路写得诚实，降低了别人的入门成本。下一步接数字——响应时长、分类准确率、闭环率。</p>
+      <div class="note">达标 · 接数字</div>
+    </div>
+    <div class="grade g-bm">
+      <div class="letter">B⁻</div>
+      <div class="name">天火</div>
+      <div class="num">No. 03</div>
+      <p>素材分析场景真实，从业务长出来。下一步往"设计判断的集体智慧"上靠——把提示词打磨成团队能复用的共识。</p>
+      <div class="note">观察 · 沉淀共识</div>
+    </div>
+  </div>
+
+  <div class="grades-r2 bb">
+    <div class="grade g-cp hl-blue">
+      <div class="letter">C⁺</div>
+      <div class="name">鸣人</div>
+      <div class="num">No. 04</div>
+      <p>dealer 初筛是真痛点，选题对了。但"明天试"出现两次——本周请从计划走出来，在真业务场景里跑通一次，交结果。</p>
+      <div class="note">要求 · 交结果</div>
+    </div>
+    <div class="grade g-cm">
+      <div class="letter">C⁻</div>
+      <div class="name">Arthur</div>
+      <div class="num">No. 05</div>
+      <p>愿意发声、主动协作，不是沉默那类——这份协作意识是底色。下一步从信息补充走到做一个自己的小项目。</p>
+      <div class="note">待升级 · 产品落地</div>
+    </div>
+  </div>
+
+  <div class="silence bb">
+    <div class="num">13</div>
+    <div class="text">
+      <h3>人零发言</h3>
+      <p>5 个淘汰名额，结构性地将从这里产生。沉默不是安全位，是候选位。</p>
+    </div>
+  </div>
+
+  <div class="quote bb">
+    <div class="q"><span class="mark">"</span>不是比谁更会用 AI，是看谁先找到那块<span class="hl">值得被 AI 放大的真战场</span>。</div>
+  </div>
+
+  <div class="footer">
+    <div class="tag">OBSERVATION / 2026-04-19</div>
+    <div class="sig">
+      <span><strong>长门有希</strong> · 吾主 C.C. · 影分身之一</span>
+      <span>基于飞书群历史记录分析</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
